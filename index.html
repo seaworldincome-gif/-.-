@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استمارة الانضمام لمشروع منحة التميز المؤسسي - الدورة الرابعة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-950: #05261c;
+      --emerald-900: #083b2c;
+      --emerald-800: #0c523d;
+      --emerald-700: #116b50;
+      --emerald-600: #168765;
+      --emerald-100: #dcf3eb;
+      --emerald-50: #f2fbf7;
+      --gold-700: #9a6b19;
+      --gold-600: #b88220;
+      --gold-500: #d49b2a;
+      --gold-400: #e7b84b;
+      --gold-100: #fdf4dc;
+      --gold-50: #fffcf3;
+      --ink-900: #12211b;
+      --ink-700: #2f453c;
+      --ink-500: #597066;
+      --surface: #ffffff;
+      --bg-page: #f4f7f5;
+      --border: #dce6e1;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-lg: 0 20px 50px rgba(5, 38, 28, 0.12);
+      --shadow-md: 0 10px 25px rgba(5, 38, 28, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(212, 155, 42, 0.12), transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(17, 107, 80, 0.12), transparent 45%),
+        var(--bg-page);
+      color: var(--ink-900);
+      line-height: 1.75;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-800) 58%, var(--emerald-700) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(231, 184, 75, 0.35);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(231, 184, 75, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* التعديل الأول: شارة المنحة في صف علوي مستقل والشارات الثلاث تحتها قصاد بعض */
+    .partners-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .partners-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .partners-bottom-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(231, 184, 75, 0.45);
+      color: #fff8e7;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+    }
+
+    .partner-badge.gold {
+      background: linear-gradient(135deg, rgba(212, 155, 42, 0.28), rgba(231, 184, 75, 0.14));
+      color: var(--gold-400);
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--gold-400);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .intro-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-right: 4px solid var(--gold-400);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .intro-box p {
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+      color: #f4fbf8;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .leader-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(5, 38, 28, 0.55);
+      border: 1px solid rgba(231, 184, 75, 0.3);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.95rem;
+    }
+
+    .leader-name {
+      font-weight: 800;
+      color: var(--gold-400);
+    }
+
+    .leader-motto {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .form-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 700px) {
+      .form-card {
+        padding: 34px 36px;
+      }
+      .hero-card {
+        padding: 38px 36px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--emerald-100);
+    }
+
+    .section-header:first-child {
+      margin-top: 0;
+    }
+
+    .section-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-600));
+      color: #ffffff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .grid-2 .field-group {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-900);
+      margin-bottom: 7px;
+    }
+
+    .req-badge {
+      color: var(--danger);
+      font-weight: 800;
+      margin-right: 3px;
+    }
+
+    .opt-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-500);
+      background: #eef3f0;
+      padding: 1px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--ink-900);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--emerald-700);
+      box-shadow: 0 0 0 4px rgba(17, 107, 80, 0.12);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .hint-text {
+      font-size: 0.82rem;
+      color: var(--ink-500);
+      margin-top: 5px;
+    }
+
+    .error-text {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--danger);
+      margin-top: 5px;
+    }
+
+    .field-group.invalid input,
+    .field-group.invalid select,
+    .field-group.invalid textarea {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .field-group.invalid .error-text {
+      display: block;
+    }
+
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .activities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      transition: all 0.18s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .choice-card input {
+      accent-color: var(--emerald-700);
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .conditional-box {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      background: var(--emerald-50);
+      border: 1.5px dashed var(--emerald-600);
+      border-radius: var(--radius-lg);
+    }
+
+    .conditional-box.active {
+      display: block;
+    }
+
+    .submit-wrap {
+      margin-top: 28px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-700));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(8, 59, 44, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(8, 59, 44, 0.32);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .success-panel {
+      display: none;
+      margin-top: 24px;
+      background: #ffffff;
+      border: 2px solid var(--emerald-700);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .success-panel.visible {
+      display: block;
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .success-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--emerald-950);
+      margin-bottom: 10px;
+    }
+
+    .priority-alert {
+      background: var(--gold-100);
+      border-right: 4px solid var(--gold-600);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      color: var(--ink-900);
+      margin-bottom: 18px;
+    }
+
+    .mandatory-steps {
+      background: var(--danger-bg);
+      border: 1.5px solid #fca5a5;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .mandatory-steps h4 {
+      color: var(--danger);
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .mandatory-steps p {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      margin-bottom: 12px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--emerald-900);
+      border: 1.5px solid var(--emerald-700);
+    }
+
+    .share-footer {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .share-footer h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin-bottom: 14px;
+    }
+
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-share-wa {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-share-fb {
+      background: #1877f2;
+      color: #ffffff;
+    }
+
+    .btn-copy-link {
+      background: var(--gold-100);
+      color: var(--emerald-950);
+      border: 1.5px solid var(--gold-500);
+    }
+
+    .footer-credit {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--ink-500);
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--emerald-950);
+      color: #ffffff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-card">
+      <div class="hero-content">
+        <!-- التعديل الأول: شارة المنحة في صف مستقل فوق، والشارات الثلاث الأخرى تحتها قصاد بعض -->
+        <div class="partners-stack">
+          <div class="partners-top-row">
+            <span class="partner-badge gold">منحة التميز المؤسسي - الدورة الرابعة</span>
+          </div>
+          <div class="partners-bottom-row">
+            <span class="partner-badge">جمعية تنمية المرأة الريفية بالظافرية</span>
+            <span class="partner-badge">مؤسسة مصر الخير</span>
+            <span class="partner-badge">المركز العربي لاستدامة العمل الأهلي</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">استمارة الانضمام لمشروع منحة التميز المؤسسي بجمعية تنمية المرأة الريفية بالظافرية</h1>
+
+        <!-- التعديل الثاني: العنوان (تمهيد) والمحتوى المحدّث -->
+        <div class="hero-subtitle">تمهيد</div>
+
+        <div class="intro-box">
+          <p>الإنسان هو مشروع الاستثمار؛ مشروع تنموي تنفذه جمعية تنمية المرأة الريفية بالظافرية في إطار منحة التميز المؤسسي - الدورة الرابعة 2026/2027 المقدمة من مؤسسة مصر الخير بالتعاون مع المركز العربي لاستدامة العمل الأهلي.</p>
+          <p>يهدف المشروع إلى الاستثمار في الإنسان من خلال تنمية قدرات الشباب والأفراد وبناء مهاراتهم القيادية والإدارية والحياتية، وتعزيز الوعي والريادة والابتكار، وتمكينهم من تحويل طاقاتهم إلى فرص وإنجازات ومبادرات تنموية مؤثرة.</p>
+          <p>وبعد اجتياز المرحلة التدريبية تتاح فرصة الحصول على منحة مالية لتمويل مقترح مشروع كبير وفقًا لنتائج التقييمات الشهرية ومدى التميز في تنفيذ التدريبات والتطبيق العملي على ملفات الجمعية.</p>
+          <p>نؤمن أن بناء الإنسان هو الاستثمار الحقيقي وأن تمكين الأفراد هو بداية التغيير وصناعة التنمية المستدامة.</p>
+        </div>
+
+        <div class="leader-banner">
+          <div>رئيس مجلس الإدارة: <span class="leader-name">محمد عبد النعيم الراوي (أبو عمر)</span></div>
+          <div class="leader-motto">فبالاتحاد نبني قوتنا</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- التعديل الثالث: تم إلغاء بطاقة الملحوظة الذهبية من هنا -->
+
+    <form id="registrationForm" class="form-card" novalidate>
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2 class="section-title">البيانات الأساسية ومحل الإقامة</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="fullName">الاسم رباعي <span class="req-badge">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="اكتب الاسم رباعيًا كما هو في البطاقة" required />
+          <div class="error-text">يرجى إدخال الاسم رباعيًا.</div>
+        </div>
+
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="age">السن <span class="req-badge">*</span></label>
+          <input type="number" id="age" name="age" min="16" max="85" placeholder="مثال: 26" required />
+          <div class="error-text">يرجى إدخال سن صحيح.</div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top: 18px;" data-required="true">
+        <label class="field-label" for="centerOrVillage">المركز أو القرية <span class="req-badge">*</span></label>
+        <input type="text" id="centerOrVillage" name="centerOrVillage" placeholder="مثال: الظافرية - المركز / القرية" required />
+        <div class="error-text">يرجى تحديد المركز أو القرية.</div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2 class="section-title">المؤهل الأكاديمي والكلية</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="college">الكلية <span class="req-badge">*</span></label>
+          <select id="college" name="college" required>
+            <option value="">-- اختر الكلية --</option>
+            <option value="كلية التجارة (إدارة أعمال / محاسبة)">كلية التجارة (إدارة أعمال / محاسبة)</option>
+            <option value="كلية الخدمة الاجتماعية">كلية الخدمة الاجتماعية</option>
+            <option value="كلية الإعلام">كلية الإعلام</option>
+            <option value="كلية الحقوق">كلية الحقوق</option>
+            <option value="كلية الآداب (علم اجتماع)">كلية الآداب (علم اجتماع)</option>
+            <option value="كلية الحاسبات والمعلومات">كلية الحاسبات والمعلومات</option>
+            <option value="كلية الاقتصاد والعلوم السياسية">كلية الاقتصاد والعلوم السياسية</option>
+            <option value="كلية التربية">كلية التربية</option>
+            <option value="كلية الزراعة">كلية الزراعة</option>
+            <option value="كليات أخرى ذات الصلة">كليات أخرى ذات الصلة</option>
+          </select>
+          <div class="error-text">يرجى اختيار الكلية.</div>
+        </div>
+
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="major">التخصص أو القسم <span class="req-badge">*</span></label>
+          <input type="text" id="major" name="major" placeholder="مثال: إدارة أعمال / علم اجتماع / نظم معلومات" required />
+          <div class="error-text">يرجى إدخال التخصص أو القسم.</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="university">الجامعة <span class="req-badge">*</span></label>
+          <input type="text" id="university" name="university" placeholder="مثال: جامعة المنصورة / جامعة الأزهر..." required />
+          <div class="error-text">يرجى إدخال اسم الجامعة.</div>
+        </div>
+
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="gradYearOrLevel">سنة التخرج أو الفرقة الدراسية <span class="req-badge">*</span></label>
+          <input type="text" id="gradYearOrLevel" name="gradYearOrLevel" placeholder="مثال: 2022 أو الفرقة الرابعة" required />
+          <div class="error-text">يرجى إدخال سنة التخرج أو الفرقة الدراسية.</div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top: 18px;" data-required="radio-degree">
+        <label class="field-label">المؤهل العلمي <span class="req-badge">*</span></label>
+        <div class="choice-group">
+          <label class="choice-card"><input type="radio" name="degree" value="بكالوريوس" required /> بكالوريوس</label>
+          <label class="choice-card"><input type="radio" name="degree" value="ماجستير" /> ماجستير</label>
+          <label class="choice-card"><input type="radio" name="degree" value="دكتوراه" /> دكتوراه</label>
+          <label class="choice-card"><input type="radio" name="degree" value="أخرى" /> أخرى</label>
+        </div>
+        <div class="error-text">يرجى اختيار المؤهل العلمي.</div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2 class="section-title">الاعتماد التدريبي والأنشطة التطويرية</h2>
+      </div>
+
+      <div class="field-group" data-required="radio-certified">
+        <label class="field-label">هل أنت مدرب معتمد؟ <span class="req-badge">*</span></label>
+        <div class="choice-group" style="max-width: 360px;">
+          <label class="choice-card"><input type="radio" name="isCertifiedTrainer" value="نعم" required /> نعم</label>
+          <label class="choice-card"><input type="radio" name="isCertifiedTrainer" value="لا" /> لا</label>
+        </div>
+        <div class="error-text">يرجى تحديد ما إذا كنت مدربًا معتمدًا.</div>
+      </div>
+
+      <div class="conditional-box" id="trainerDetailsBox">
+        <div class="grid-2">
+          <div class="field-group" id="accreditationGroup">
+            <label class="field-label" for="accreditationBody">جهة الاعتماد في حال المدرب المعتمد <span class="req-badge">*</span></label>
+            <input type="text" id="accreditationBody" name="accreditationBody" placeholder="مثال: المركز العربي / جهة اعتماد تدريبية" />
+            <div class="error-text">يرجى ذكر جهة الاعتماد.</div>
+          </div>
+
+          <div class="field-group" id="trainingYearsGroup">
+            <label class="field-label" for="trainingYears">سنوات الخبرة في التدريب <span class="req-badge">*</span></label>
+            <input type="number" id="trainingYears" name="trainingYears" min="0" max="50" step="0.5" placeholder="مثال: 3" />
+            <div class="error-text">يرجى إدخال سنوات الخبرة في التدريب.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- التعديل الرابع: تم حذف (الوظيفة الحالية) من هنا -->
+
+      <!-- التعديل السادس: إضافة سؤال (نوع الأنشطة التطويرية) بالخيارات الـ 19 -->
+      <div class="field-group" style="margin-top: 18px;" id="developmentalActivitiesGroup">
+        <label class="field-label">نوع الأنشطة التطويرية <span class="opt-badge">يمكن اختيار أكثر من نشاط</span></label>
+        <div class="activities-grid">
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="1. قوانين ذات صلة بالعمل الأهلي" /> 1. قوانين ذات صلة بالعمل الأهلي</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="2. بناء الهوية المؤسسية" /> 2. بناء الهوية المؤسسية</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="3. إدارة المشروعات والتقييم الفني" /> 3. إدارة المشروعات والتقييم الفني</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="4. التمويل المستدام وتنمية الموارد" /> 4. التمويل المستدام وتنمية الموارد</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="5. كفاءة القدرات الإدارية والحوكمة" /> 5. كفاءة القدرات الإدارية والحوكمة</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="6. التسويق المنظم وتنمية قنوات الموارد" /> 6. التسويق المنظم وتنمية قنوات الموارد</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="7. التحول الرقمي وإدارة الحملات" /> 7. التحول الرقمي وإدارة الحملات</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="8. إدارة التسويق الرقمي وبناء حملات التوعية" /> 8. إدارة التسويق الرقمي وبناء حملات التوعية</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="9. صناعة محتوى فعال لبداية البيان" /> 9. صناعة محتوى فعال لبداية البيان</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="10. دعم كفاءة العاملين وبناء منظومة التطوير" /> 10. دعم كفاءة العاملين وبناء منظومة التطوير</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="11. استراتيجيات التواصل المؤسسي" /> 11. استراتيجيات التواصل المؤسسي</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="12. تصميم المبادرات المجتمعية والعمل التطوعي" /> 12. تصميم المبادرات المجتمعية والعمل التطوعي</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="13. دراسة وتحليل الاحتياجات المجتمعية" /> 13. دراسة وتحليل الاحتياجات المجتمعية</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="14. بناء قرارات العمل المؤسسي والحوكمة" /> 14. بناء قرارات العمل المؤسسي والحوكمة</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="15. إدارة وتنمية الموارد المالية" /> 15. إدارة وتنمية الموارد المالية</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="16. تعزيز الشراكات وبناء التحالفات" /> 16. تعزيز الشراكات وبناء التحالفات</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="17. إعداد التقرير والمتابعة والتقييم" /> 17. إعداد التقرير والمتابعة والتقييم</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="18. إدارة الأزمات والتخطيط للطوارئ" /> 18. إدارة الأزمات والتخطيط للطوارئ</label>
+          <label class="choice-card"><input type="checkbox" name="developmentalActivities" value="19. الاستدامة والتطوير المستمر" /> 19. الاستدامة والتطوير المستمر</label>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h2 class="section-title">بيانات التواصل</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="phoneWhatsapp">رقم الموبايل والواتساب <span class="req-badge">*</span></label>
+          <input type="tel" id="phoneWhatsapp" name="phoneWhatsapp" placeholder="مثال: 010xxxxxxxx" required />
+          <div class="error-text">يرجى إدخال رقم الموبايل والواتساب.</div>
+        </div>
+
+        <div class="field-group" data-required="true">
+          <label class="field-label" for="email">البريد الإلكتروني <span class="req-badge">*</span></label>
+          <input type="email" id="email" name="email" placeholder="example@domain.com" required />
+          <div class="error-text">يرجى إدخال بريد إلكتروني صحيح.</div>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top: 18px;">
+        <label class="field-label" for="facebookUrl">لينك الفيسبوك <span class="opt-badge">اختياري</span></label>
+        <input type="url" id="facebookUrl" name="facebookUrl" placeholder="https://www.facebook.com/..." />
+      </div>
+
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h2 class="section-title">الخبرات والدوافع للانضمام</h2>
+      </div>
+
+      <div class="field-group" data-required="true">
+        <label class="field-label" for="experienceSummary">خبرتك في التدريب أو التنمية أو العمل التطوعي <span class="req-badge">*</span></label>
+        <textarea id="experienceSummary" name="experienceSummary" placeholder="اذكر أبرز خبراتك ومشاركاتك التدريبية أو التنموية أو التطوعية..." required></textarea>
+        <div class="error-text">يرجى توضيح خبراتك في التدريب أو التنمية أو العمل التطوعي.</div>
+      </div>
+
+      <div class="field-group" data-required="true">
+        <label class="field-label" for="trainingOffered">إيه التدريب اللي تقدر تقدمه أو تشارك فيه؟ <span class="req-badge">*</span></label>
+        <textarea id="trainingOffered" name="trainingOffered" placeholder="اكتب المجالات أو المحاور التدريبية التي يمكنك تقديمها أو المشاركة فيها..." required></textarea>
+        <div class="error-text">يرجى ذكر التدريب الذي يمكنك تقديمه أو المشاركة فيه.</div>
+      </div>
+
+      <div class="field-group" data-required="true">
+        <label class="field-label" for="whyJoin">ليه عايز تنضم للمشروع في ثلاث سطور؟ <span class="req-badge">*</span></label>
+        <textarea id="whyJoin" name="whyJoin" placeholder="اكتب دوافعك وأهدافك من الانضمام لمنحة التميز المؤسسي في حدود ثلاثة أسطر..." required></textarea>
+        <div class="hint-text" id="linesCounter">عدد الأسطر التقريبي: 0 / 3 أسطر</div>
+        <div class="error-text">يرجى كتابة سبب رغبتك في الانضمام للمشروع.</div>
+      </div>
+
+      <!-- التعديل الخامس: تم حذف قسم (6 - المستندات والصور المطلوبة) من هنا -->
+
+      <div class="submit-wrap">
+        <button type="submit" id="submitBtn" class="btn-submit">إرسال استمارة الانضمام</button>
+      </div>
+    </form>
+
+    <section class="success-panel" id="successPanel" aria-live="polite">
+      <div class="success-badge">تم إرسال طلبك بنجاح</div>
+      <h3 class="success-title">تم استلام طلبك بنجاح</h3>
+
+      <div class="priority-alert">
+        تم تسجيل طلبك وإرسال إشعار التسجيل للمؤسسة في الخلفية، وسيتم توجيهك الآن للانضمام إلى جروب الواتساب الرسمي للمنحة.
+      </div>
+
+      <div class="mandatory-steps">
+        <h4>الخطوة التالية بعد التسجيل بنجاح:</h4>
+        <p>
+          1) الانضمام المباشر لجروب الواتساب الرسمي للمنحة.<br />
+          2) إرسال السيرة الذاتية (CV بصيغة PDF) وفق التعليمات المعلنة للمنحة.<br />
+          <strong>من غير الخطوتين دول طلبك مش هيتراجع!</strong> ويتم التحويل تلقائيًا لجروب الواتساب بعد التسجيل.
+        </p>
+
+        <div class="action-grid">
+          <a id="waGroupJoinLink" href="https://chat.whatsapp.com/Lei3CS3T7HO7ICjy3QHezs?s=sh&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="btn-action btn-whatsapp">
+            الانضمام لجروب الواتساب الرسمي الآن
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; text-align: center;">
+        <button type="button" id="newApplicationBtn" class="btn-action btn-outline">تسجيل طلب جديد</button>
+      </div>
+    </section>
+
+    <section class="share-footer" aria-label="مشاركة الاستمارة">
+      <h3>شارك استمارة منحة التميز المؤسسي</h3>
+      <div class="share-buttons">
+        <a id="shareWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-share-wa">مشاركة عبر واتساب</a>
+        <a id="shareFacebookBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-share-fb">مشاركة عبر فيسبوك</a>
+        <button type="button" id="copyFormLinkBtn" class="btn-action btn-copy-link">نسخ رابط الاستمارة</button>
+      </div>
+    </section>
+
+    <footer class="footer-credit">
+      جمعية تنمية المرأة الريفية بالظافرية — رئيس مجلس الإدارة: محمد عبد النعيم الراوي (أبو عمر) — فبالاتحاد نبني قوتنا
+    </footer>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw30tWmmjhBLsWelWrCm7-9i-SR_V-nOKQqcXITaJUMLN63R1de3BcaOCoGaBJ1RAYQ/exec';
+      const WA_GROUP_URL = 'https://chat.whatsapp.com/Lei3CS3T7HO7ICjy3QHezs?s=sh&p=a&iam=2';
+
+      const form = document.getElementById('registrationForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const successPanel = document.getElementById('successPanel');
+      const toastBox = document.getElementById('toastBox');
+
+      const trainerDetailsBox = document.getElementById('trainerDetailsBox');
+      const accreditationInput = document.getElementById('accreditationBody');
+      const trainingYearsInput = document.getElementById('trainingYears');
+      const accreditationGroup = document.getElementById('accreditationGroup');
+      const trainingYearsGroup = document.getElementById('trainingYearsGroup');
+
+      const whyJoinInput = document.getElementById('whyJoin');
+      const linesCounter = document.getElementById('linesCounter');
+
+      function showToast(message) {
+        toastBox.textContent = message;
+        toastBox.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastBox.classList.remove('show');
+        }, 3200);
+      }
+
+      function updateShareLinks() {
+        const shareUrl = window.location.href.startsWith('http') ? window.location.href : WA_GROUP_URL;
+        const shareText = encodeURIComponent('استمارة الانضمام لمشروع منحة التميز المؤسسي (الدورة الرابعة) - جمعية تنمية المرأة الريفية بالظافرية');
+        const encodedUrl = encodeURIComponent(shareUrl);
+
+        document.getElementById('shareWhatsappBtn').href = `https://wa.me/?text=${shareText}%20${encodedUrl}`;
+        document.getElementById('shareFacebookBtn').href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      }
+
+      function updateTrainerFields() {
+        const selected = form.querySelector('input[name="isCertifiedTrainer"]:checked');
+        const isYes = selected && selected.value === 'نعم';
+        trainerDetailsBox.classList.toggle('active', Boolean(isYes));
+        accreditationInput.required = Boolean(isYes);
+        trainingYearsInput.required = Boolean(isYes);
+        if (!isYes) {
+          accreditationGroup.classList.remove('invalid');
+          trainingYearsGroup.classList.remove('invalid');
+        }
+      }
+
+      form.querySelectorAll('input[name="isCertifiedTrainer"]').forEach((radio) => {
+        radio.addEventListener('change', updateTrainerFields);
+      });
+
+      whyJoinInput.addEventListener('input', () => {
+        const lines = whyJoinInput.value.split(/\r?\n/).filter((l) => l.trim().length > 0).length;
+        linesCounter.textContent = `عدد الأسطر التقريبي: ${lines} / 3 أسطر`;
+      });
+
+      function validateForm() {
+        let firstInvalid = null;
+        let isValid = true;
+
+        form.querySelectorAll('.field-group').forEach((grp) => grp.classList.remove('invalid'));
+
+        form.querySelectorAll('.field-group[data-required="true"]').forEach((grp) => {
+          const input = grp.querySelector('input, select, textarea');
+          if (!input) return;
+          const val = (input.value || '').trim();
+          let fieldOk = Boolean(val);
+
+          if (fieldOk && input.type === 'number') {
+            const num = Number(val);
+            const min = input.min !== '' ? Number(input.min) : -Infinity;
+            const max = input.max !== '' ? Number(input.max) : Infinity;
+            fieldOk = !Number.isNaN(num) && num >= min && num <= max;
+          }
+
+          if (fieldOk && input.type === 'email') {
+            fieldOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          }
+
+          if (!fieldOk) {
+            grp.classList.add('invalid');
+            isValid = false;
+            if (!firstInvalid) firstInvalid = grp;
+          }
+        });
+
+        ['degree', 'isCertifiedTrainer'].forEach((radioName) => {
+          const checked = form.querySelector(`input[name="${radioName}"]:checked`);
+          const grp = form.querySelector(`.field-group[data-required="radio-${radioName === 'isCertifiedTrainer' ? 'certified' : 'degree'}"]`);
+          if (!checked && grp) {
+            grp.classList.add('invalid');
+            isValid = false;
+            if (!firstInvalid) firstInvalid = grp;
+          }
+        });
+
+        const trainerYes = form.querySelector('input[name="isCertifiedTrainer"]:checked')?.value === 'نعم';
+        if (trainerYes) {
+          if (!accreditationInput.value.trim()) {
+            accreditationGroup.classList.add('invalid');
+            isValid = false;
+            if (!firstInvalid) firstInvalid = accreditationGroup;
+          }
+          if (trainingYearsInput.value === '' || Number(trainingYearsInput.value) < 0) {
+            trainingYearsGroup.classList.add('invalid');
+            isValid = false;
+            if (!firstInvalid) firstInvalid = trainingYearsGroup;
+          }
+        }
+
+        if (!isValid && firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('يرجى استكمال الحقول المطلوبة');
+        }
+
+        return isValid;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري إرسال الطلب...';
+
+        const selectedActivities = Array.from(
+          form.querySelectorAll('input[name="developmentalActivities"]:checked')
+        ).map((el) => el.value);
+
+        const data = {
+          fullName: document.getElementById('fullName').value.trim(),
+          age: document.getElementById('age').value.trim(),
+          centerOrVillage: document.getElementById('centerOrVillage').value.trim(),
+          college: document.getElementById('college').value,
+          major: document.getElementById('major').value.trim(),
+          university: document.getElementById('university').value.trim(),
+          gradYearOrLevel: document.getElementById('gradYearOrLevel').value.trim(),
+          degree: form.querySelector('input[name="degree"]:checked')?.value || '',
+          isCertifiedTrainer: form.querySelector('input[name="isCertifiedTrainer"]:checked')?.value || '',
+          accreditationBody: accreditationInput.value.trim() || '—',
+          trainingYears: trainingYearsInput.value.trim() || '—',
+          developmentalActivities: selectedActivities.length ? selectedActivities.join(' | ') : 'لم يتم التحديد',
+          phoneWhatsapp: document.getElementById('phoneWhatsapp').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          facebookUrl: document.getElementById('facebookUrl').value.trim() || 'غير مرفق',
+          experienceSummary: document.getElementById('experienceSummary').value.trim(),
+          trainingOffered: document.getElementById('trainingOffered').value.trim(),
+          whyJoin: document.getElementById('whyJoin').value.trim()
+        };
+
+        try {
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(data)
+          });
+        } catch (_) {}
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'إرسال استمارة الانضمام';
+
+        document.getElementById('waGroupJoinLink').href = WA_GROUP_URL;
+        successPanel.classList.add('visible');
+        successPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('تم استلام طلبك بنجاح — جاري التحويل لجروب الواتساب الرسمي');
+
+        setTimeout(() => {
+          window.open(WA_GROUP_URL, '_blank', 'noopener,noreferrer');
+        }, 900);
+      });
+
+      document.getElementById('copyFormLinkBtn').addEventListener('click', () => {
+        const urlToCopy = window.location.href.startsWith('http') ? window.location.href : WA_GROUP_URL;
+        navigator.clipboard.writeText(urlToCopy).then(() => {
+          showToast('تم نسخ رابط الاستمارة');
+        });
+      });
+
+      document.getElementById('newApplicationBtn').addEventListener('click', () => {
+        form.reset();
+        updateTrainerFields();
+        linesCounter.textContent = 'عدد الأسطر التقريبي: 0 / 3 أسطر';
+        successPanel.classList.remove('visible');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      updateShareLinks();
+    })();
+  </script>
+</body>
+</html>
